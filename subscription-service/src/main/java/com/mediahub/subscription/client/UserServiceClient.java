@@ -7,10 +7,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.Map;
 
-/**
- * Feign Client for communicating with user-service
- */
-@FeignClient(name = "USER-SERVICE")
+
+@FeignClient(name = "USER-SERVICE", fallbackFactory = UserServiceClientFallbackFactory.class)
 public interface UserServiceClient {
 
     @GetMapping("/users/{id}/exists")

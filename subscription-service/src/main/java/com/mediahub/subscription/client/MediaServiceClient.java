@@ -10,7 +10,7 @@ import java.util.Map;
 /**
  * Feign Client for communicating with media-service
  */
-@FeignClient(name = "MEDIA-SERVICE")
+@FeignClient(name = "MEDIA-SERVICE", fallbackFactory = MediaServiceClientFallbackFactory.class)
 public interface MediaServiceClient {
 
     @GetMapping("/media/{id}/exists")
